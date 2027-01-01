@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InclusiveXComputers Jamaica | Phones, Laptops, TVs & Electronics</title>
+  <meta name="description" content="Shop phones, laptops, Smart TVs, printers, accessories and appliances at InclusiveXComputers in Portmore, Jamaica. Competitive prices and islandwide delivery.">
+  <meta name="keywords" content="InclusiveXComputers, electronics Jamaica, laptops Portmore, phones Jamaica, Smart TVs Jamaica, printers Jamaica, computer accessories, appliances Portmore">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://inclusivexcomputers.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="InclusiveXComputers Jamaica | Technology For Less">
+  <meta property="og:description" content="Phones, laptops, Smart TVs, printers, accessories and appliances. Islandwide delivery available.">
+  <meta property="og:url" content="https://inclusivexcomputers.onrender.com/">
+  <meta name="theme-color" content="#d71920">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ElectronicsStore",
+    "name":"InclusiveXComputers",
+    "description":"Electronics, computers, phones, Smart TVs, printers, accessories and appliances in Portmore, Jamaica.",
+    "address":{"@type":"PostalAddress","streetAddress":"3066 Trident Way, Waterford","addressLocality":"Portmore","addressRegion":"Saint Catherine","addressCountry":"JM"},
+    "telephone":"+1-876-344-5019",
+    "email":"inclusivexcomputers@gmail.com",
+    "areaServed":{"@type":"Country","name":"Jamaica"},
+    "sameAs":[
+      "https://www.instagram.com/inclusivexcomputers/",
+      "https://www.facebook.com/InclusiveXJamaica/"
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">IX</span><span>Inclusive<span class="red">X</span>Computers<small>TECHNOLOGY FOR LESS.</small></span></a>
+  <nav><a href="#shop">Categories</a><a href="#featured">All products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="nav-cta" href="https://wa.me/{{ business.whatsapp }}?text=Hello%20InclusiveXComputers%2C%20I%27m%20interested%20in%20your%20products." target="_blank" rel="noopener">WhatsApp Us</a>
+</header>
+<main>
+<section class="banner"><img src="{{ url_for('static', filename='banner.jpg') }}" width="1600" height="592" alt="InclusiveXComputers: computer items and home appliances. Call 876-517-7807 or 876-344-5019."></section>
+<section class="intro">
+  <div><h1>Technology that fits your budget</h1><p>Portmore, Jamaica, with islandwide delivery.</p></div>
+  <div class="hero-actions"><a class="button primary" href="#featured">Browse products</a><a class="button secondary" href="https://wa.me/{{ business.whatsapp }}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</section>
+<section class="section" id="shop">
+  <div class="section-head"><div><h2>Shop by category</h2></div><p>Have a specific item in mind? Message us for availability and the latest price.</p></div>
+  <div class="category-grid">
+  {% set icons = ['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>','<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 20h20"/>','<rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8M12 17v4"/>','<path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/>','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>','<rect x="5" y="2" width="14" height="20" rx="1"/><path d="M5 10h14M8 5v2M8 13v3"/>'] %}
+  {% for name, desc, children in categories %}
+    <div class="category-card"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">{{ icons[{"Phones & Tablets":0,"Laptops & Computers":1,"Smart TVs":2,"Printers & Supplies":3,"Accessories":4,"Car & Sound Systems":4,"Appliances":5}.get(name,1)]|safe }}</svg><h3>{{ name }}</h3><p>{{ desc }}</p>
+      <div class="chips">{% for s, n in children %}<a href="{{ url_for('home', cat=name, sub=s) }}#featured">{{ s }} <small>{{ n }}</small></a>{% endfor %}</div>
+      <div class="cat-links"><a href="{{ url_for('home', cat=name) }}#featured">View all</a><a href="https://wa.me/{{ business.whatsapp }}?text={{ ('Hello, I am interested in ' ~ name ~ '. Please send me available options and prices.')|urlencode }}" target="_blank" rel="noopener">Ask us</a></div></div>
+  {% endfor %}
+  </div>
+  <div class="inventory" id="featured">
+    <div class="section-head inventory-head"><div><h2>{{ sub or cat or "All products" }}</h2></div></div>
+    <form class="search" action="/#featured" method="get"><input name="q" value="{{ query }}" placeholder="Search {{ all_products_count }} products..." aria-label="Search products"><button type="submit">Search</button></form>
+    {% if products %}
+    {% if subs %}<div class="chips"><a href="{{ url_for('home', cat=cat) }}#featured"{% if not sub %} class="on"{% endif %}>All {{ cat }}</a>{% for s, n in subs %}<a href="{{ url_for('home', cat=cat, sub=s) }}#featured"{% if s == sub %} class="on"{% endif %}>{{ s }} <small>{{ n }}</small></a>{% endfor %}</div>{% endif %}
+    <p class="catalogue-count">{{ found }} products. Prices in JMD. Message us to confirm stock.{% if cat or query %} <a href="/#featured">Show all</a>{% endif %}</p>
+    <div class="product-grid">{% for product in products %}<article class="product-card"><a class="product-photo" href="{{ product.listing_url }}" target="_blank" rel="noopener"><img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy"></a><div class="product-info"><small>{{ product.sub }}</small><h3>{{ product.name }}</h3><p class="product-price">{{ product.price }}</p><div class="product-actions"><a href="https://wa.me/{{ business.whatsapp }}?text={{ ('Hello, I would like to enquire about ' ~ product.name ~ ' listed at ' ~ product.price)|urlencode }}" target="_blank" rel="noopener">WhatsApp ↗</a><a class="market-link" href="{{ product.listing_url }}" target="_blank" rel="noopener">Marketplace ↗</a></div></div></article>{% endfor %}</div>
+    {% if pages > 1 %}<nav class="pager" aria-label="Product pages">{% if page > 1 %}<a href="{{ url_for('home', q=query, cat=cat, sub=sub, page=page-1) }}#featured">Previous</a>{% endif %}<span>Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a href="{{ url_for('home', q=query, cat=cat, sub=sub, page=page+1) }}#featured">Next</a>{% endif %}</nav>{% endif %}
+    {% else %}
+    <div class="empty-stock"><div class="empty-icon">＋</div><h3>Looking for something specific?</h3><p>No products matched your search. Try another product name or contact us to check availability.</p><a class="button primary" href="https://wa.me/{{ business.whatsapp }}?text=Hello%20InclusiveXComputers%2C%20please%20send%20me%20your%20latest%20stock%20list%20and%20prices." target="_blank" rel="noopener">Request latest stock list</a></div>
+    {% endif %}
+  </div>
+</section>
+<section class="about" id="about"><div><h2>Good technology.<br><span>Better value.</span></h2></div><p>InclusiveXComputers helps customers in Portmore and across Jamaica find technology and electronics for everyday life, school, home and business. Reach out to ask about current stock, pricing and delivery.</p></section>
+<section class="contact section" id="contact"><div class="section-head"><div><h2>Talk to our team</h2></div><p>Contact us to check availability, request a quote or arrange delivery.</p></div>
+<div class="contact-grid">
+  <a class="contact-card" href="https://wa.me/{{ business.whatsapp }}" target="_blank" rel="noopener"><span>WhatsApp</span><h3>+1 (876) 517-7807</h3><p>Message us about products and orders.</p></a>
+  <a class="contact-card" href="tel:{{ business.phone_link }}"><span>Call</span><h3>+1 (876) 344-5019</h3><p>Speak with our team.</p></a>
+  <a class="contact-card" href="mailto:{{ business.email }}"><span>Email</span><h3>{{ business.email }}</h3><p>Send us your questions.</p></a>
+  <div class="contact-card"><span>Visit</span><h3>Portmore, Jamaica</h3><p>3066 Trident Way, Waterford, Portmore.</p></div>
+</div>
+</section>
+</main>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark">IX</span><span>Inclusive<span class="red">X</span>Computers<small>TECHNOLOGY FOR LESS.</small></span></a><p>© 2027 InclusiveXComputers. All rights reserved.</p><div class="social"><a href="https://www.instagram.com/inclusivexcomputers/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/InclusiveXJamaica/" target="_blank" rel="noopener">Facebook</a><a href="https://www.facebook.com/marketplace/profile/61585143273624" target="_blank" rel="noopener">Marketplace</a></div></footer>
+<a class="float-wa" href="https://wa.me/{{ business.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WA</a>
+</body></html>
